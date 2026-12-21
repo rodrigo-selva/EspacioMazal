@@ -1,0 +1,56 @@
+---
+import Logo from './Logo.astro';
+import web from '../data/web.json';
+const tel = web.telefono.replace(/\s/g, '');
+const anio = new Date().getFullYear();
+---
+<footer class="pie">
+  <div class="contenedor pie__in">
+    <div class="pie__marca">
+      <Logo claro />
+      <p>Peluquería y Hair Spa en Murcia.<br />La fusión de lo clásico y lo actual, para tu cabello.</p>
+    </div>
+
+    <div>
+      <h2 class="pie__tit">Visítanos</h2>
+      <address>
+        {web.direccion}<br />
+        {web.cp} {web.ciudad}<br />
+        <a href={web.mapa} target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+      </address>
+      {web.horario && <p class="pie__horario" style="white-space:pre-line">{web.horario}</p>}
+    </div>
+
+    <div>
+      <h2 class="pie__tit">Contacto</h2>
+      <p>
+        <a href={`tel:+34${tel}`}>{web.telefono}</a><br />
+        <a href={`https://wa.me/${web.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a><br />
+        <a href={`mailto:${web.email}`}>{web.email}</a>
+        {web.instagram && (<><br /><a href={web.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></>)}
+      </p>
+    </div>
+  </div>
+
+  <div class="contenedor pie__legal">
+    <p>© {anio} {web.nombre}. Todos los derechos reservados.</p>
+    <p>
+      <a href="/aviso-legal">Aviso legal</a> ·
+      <a href="/privacidad">Privacidad</a> ·
+      <a href="/cookies">Cookies</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .pie { background: var(--tinta); color: var(--crema); padding-top: clamp(3rem, 6vw, 5rem); font-size: 0.95rem; }
+  .pie__in { display: grid; gap: 2.5rem; grid-template-columns: 1fr; padding-bottom: 3rem; }
+  @media (min-width: 820px) { .pie__in { grid-template-columns: 1.3fr 1fr 1fr; } }
+  .pie__marca p { margin-top: 1.2rem; color: var(--arena-osc); }
+  .pie__tit { font-family: var(--f-texto); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--arena-osc); margin-bottom: 1rem; }
+  address { font-style: normal; }
+  .pie a { text-decoration: none; border-bottom: 1px solid rgba(250,246,241,0.3); }
+  .pie a:hover { border-bottom-color: var(--crema); }
+  .pie__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.5rem; border-top: 1px solid rgba(250,246,241,0.15); font-size: 0.82rem; color: var(--arena-osc); }
+  .pie__legal p { margin: 0; }
+</style>

@@ -1,0 +1,196 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import web from '../data/web.json';
+import galeria from '../data/galeria.json';
+import opiniones from '../data/opiniones.json';
+
+const tratamientos = (await getCollection('tratamientos'))
+  .filter((t) => t.data.destacado)
+  .sort((a, b) => a.data.orden - b.data.orden)
+  .slice(0, 3);
+
+const waTexto = encodeURIComponent('Hola, me gustaría reservar una cita en Espacio Mazal.');
+---
+<Base>
+  <!-- HERO -->
+  <section class="hero" style={web.hero.imagen ? `--hero:url('${web.hero.imagen}')` : undefined} data-con-foto={web.hero.imagen ? '' : undefined}>
+    <div class="hero__in contenedor">
+      <p class="hero__sup script">Hair Experience</p>
+      <h1>{web.hero.titulo}</h1>
+      <p class="hero__txt">{web.hero.texto}</p>
+      <div class="botones">
+        <a class="boton boton--claro" href={`https://wa.me/${web.whatsapp}?text=${waTexto}`} target="_blank" rel="noopener noreferrer">Reservar cita</a>
+        <a class="boton boton--borde" href="/servicios">Ver servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="seccion">
+    <div class="contenedor texto-estrecho centrado">
+      <span class="etiqueta">Espacio Mazal</span>
+      <h2>{web.intro.titulo}</h2>
+      <p>{web.intro.objetivo}</p>
+    </div>
+  </section>
+
+  <!-- DOS ESPACIOS -->
+  <section class="espacios">
+    <a class="espacio" href="/peluqueria">
+      <Foto src={web.espacios.peluqueria.imagen} etiqueta="Foto peluquería" alt="Peluquería Espacio Mazal" ratio="4 / 5" />
+      <div class="espacio__txt">
+        <span class="etiqueta">Espacio 01</span>
+        <h2>Peluquería</h2>
+        <p>{web.espacios.peluqueria.texto}</p>
+        <span class="espacio__link">Descubrir</span>
+      </div>
+    </a>
+    <a class="espacio" href="/hair-spa">
+      <Foto src={web.espacios.hairspa.imagen} etiqueta="Foto hair spa" alt="Hair Spa Espacio Mazal" ratio="4 / 5" />
+      <div class="espacio__txt">
+        <span class="etiqueta">Espacio 02</span>
+        <h2>Hair Spa</h2>
+        <p>{web.espacios.hairspa.texto}</p>
+        <span class="espacio__link">Descubrir</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section class="seccion">
+    <div class="contenedor rejilla-2">
+      <Foto src={web.nosotros.imagen} etiqueta="Foto del espacio" alt="El espacio de Espacio Mazal" ratio="4 / 5" />
+      <div>
+        <span class="etiqueta">17 años de experiencia</span>
+        <h2>{web.nosotros.titulo}</h2>
+        {web.nosotros.texto.split('\n\n').map((p) => <p>{p}</p>)}
+        <a class="boton boton--borde" href="/nosotros">Conócenos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRATAMIENTOS -->
+  {tratamientos.length > 0 && (
+    <section class="seccion seccion--arena">
+      <div class="contenedor">
+        <div class="centrado texto-estrecho" style="margin-bottom:3rem">
+          <span class="etiqueta">Hair Spa</span>
+          <h2>Rituales capilares</h2>
+        </div>
+        <ul class="trat">
+          {tratamientos.map((t) => (
+            <li>
+              <Foto src={t.data.imagen} etiqueta="Foto del ritual" alt={t.data.titulo} ratio="1 / 1" />
+              <h3>{t.data.titulo}</h3>
+              <p>{t.data.resumen}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="centrado" style="margin-top:3rem"><a class="boton" href="/hair-spa">Ver todos los rituales</a></p>
+      </div>
+    </section>
+  )}
+
+  <!-- GALERÍA -->
+  {galeria.imagenes.length > 0 && (
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="centrado texto-estrecho" style="margin-bottom:3rem">
+          <span class="etiqueta">Galería</span>
+          <h2>Resultados y rincones</h2>
+        </div>
+        <ul class="galeria">
+          {galeria.imagenes.map((g) => (
+            <li><Foto src={g.imagen} alt={g.alt || 'Foto de Espacio Mazal'} ratio="1 / 1" /></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- OPINIONES -->
+  {opiniones.opiniones.length > 0 && (
+    <section class="seccion seccion--oscura">
+      <div class="contenedor">
+        <div class="centrado texto-estrecho" style="margin-bottom:3rem">
+          <span class="etiqueta">Opiniones</span>
+          <h2>Lo que dicen nuestros clientes</h2>
+        </div>
+        <ul class="ops">
+          {opiniones.opiniones.map((o) => (
+            <li>
+              <blockquote>{o.texto}</blockquote>
+              <p class="ops__autor">{o.nombre}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- CTA -->
+  <section class="seccion cta">
+    <div class="contenedor centrado texto-estrecho">
+      <span class="etiqueta">Reserva</span>
+      <h2>Tu cabello se merece una pausa</h2>
+      <p>Escríbenos por WhatsApp, llámanos o déjanos un mensaje. Te preparamos un presupuesto personalizado online.</p>
+      <div class="botones" style="justify-content:center">
+        <a class="boton" href={`https://wa.me/${web.whatsapp}?text=${waTexto}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="boton boton--borde" href={`tel:+34${web.telefono.replace(/\s/g, '')}`}>Llamar</a>
+        <a class="boton boton--borde" href="/contacto">Enviar mensaje</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    --hero: none;
+    position: relative; isolation: isolate;
+    min-height: min(88vh, 780px);
+    display: grid; align-items: end;
+    color: var(--crema);
+    background:
+      radial-gradient(90% 70% at 70% 20%, rgba(138,107,79,0.35), transparent 60%),
+      linear-gradient(160deg, #2a2623 0%, #141211 100%);
+  }
+  .hero[data-con-foto] { background: var(--hero) center / cover no-repeat, #141211; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(10,9,8,0.75), rgba(10,9,8,0.15) 60%); }
+  .hero__in { padding-block: clamp(3rem, 9vw, 7rem); }
+  .hero__sup { font-size: clamp(2.4rem, 5vw, 3.4rem); margin: 0 0 0.2rem; color: var(--arena); }
+  .hero h1 { max-width: 16ch; margin-bottom: 0.5em; }
+  .hero__txt { max-width: 46ch; color: rgba(250,246,241,0.85); margin-bottom: 2rem; font-size: 1.1rem; }
+
+  /* Dos espacios */
+  .espacios { display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .espacios { grid-template-columns: 1fr 1fr; } }
+  .espacio { position: relative; display: block; text-decoration: none; color: var(--crema); overflow: hidden; }
+  .espacio :global(.foto) { border-radius: 0; aspect-ratio: 4 / 5; transition: transform 0.8s ease; filter: brightness(0.7); }
+  .espacio:hover :global(.foto) { transform: scale(1.03); }
+  .espacio__txt { position: absolute; inset: auto 0 0 0; padding: clamp(1.5rem, 4vw, 3rem); background: linear-gradient(to top, rgba(10,9,8,0.7), transparent); }
+  .espacio__txt .etiqueta { color: var(--arena); }
+  .espacio__txt h2 { margin-bottom: 0.3em; }
+  .espacio__txt p { max-width: 36ch; color: rgba(250,246,241,0.9); }
+  .espacio__link { font-size: 0.75rem; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: 0.2rem; }
+
+  /* Tratamientos */
+  .trat { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .trat { grid-template-columns: repeat(3, 1fr); } }
+  .trat h3 { margin-top: 1.2rem; margin-bottom: 0.3em; }
+  .trat p { margin: 0; color: var(--tinta-suave); font-size: 0.97rem; }
+
+  /* Galería */
+  .galeria { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 760px) { .galeria { grid-template-columns: repeat(4, 1fr); } }
+
+  /* Opiniones */
+  .ops { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .ops { grid-template-columns: repeat(3, 1fr); } }
+  blockquote { margin: 0 0 1rem; font-family: var(--f-titulo); font-size: 1.2rem; line-height: 1.5; letter-spacing: 0.03em; }
+  .ops__autor { font-size: 0.75rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--arena-osc); }
+
+  .cta { background: var(--crema); }
+</style>

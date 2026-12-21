@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Carta from '../components/Carta.astro';
+import web from '../data/web.json';
+import servicios from '../data/servicios.json';
+
+const rituales = (await getCollection('tratamientos')).sort((a, b) => a.data.orden - b.data.orden);
+const cartaHairSpa = [
+  {
+    nombre: servicios.hairspa.nombre,
+    subtitulo: servicios.hairspa.subtitulo,
+    precio_desde: servicios.hairspa.precio_desde,
+    servicios: rituales.map((r) => ({ nombre: r.data.titulo, descripcion: r.data.resumen })),
+  },
+];
+const waTexto = encodeURIComponent('Hola, me gustaría pedir un presupuesto personalizado en Espacio Mazal.');
+---
+<Base titulo="Servicios y tarifas" descripcion="Carta de servicios y precios de Espacio Mazal en Murcia: cortes desde 17,90 €, color Davines, técnicas de aclarado, rituales capilares desde 40 €, eventos y maquillaje.">
+  <section class="cabecera-pagina">
+    <div class="contenedor">
+      <span class="etiqueta">Hair Spa Salon</span>
+      <h1>Carta de servicios</h1>
+      <p>Descubre todo lo que podemos hacer por tu cabello. Presupuesto personalizado online.</p>
+      <p><a href="#peluqueria">Peluquería</a> · <a href="#hair-spa">Hair Spa</a></p>
+    </div>
+  </section>
+
+  <section class="seccion" id="peluqueria">
+    <div class="contenedor texto-estrecho">
+      <h2 class="centrado">Peluquería</h2>
+      <p class="centrado">{servicios.peluqueria.intro}</p>
+      <Carta categorias={servicios.peluqueria.categorias} />
+    </div>
+  </section>
+
+  <section class="seccion seccion--arena" id="hair-spa">
+    <div class="contenedor texto-estrecho">
+      <h2 class="centrado">Hair Spa</h2>
+      <p class="centrado">{servicios.hairspa.intro}</p>
+      <Carta categorias={cartaHairSpa} />
+      <p class="centrado" style="margin-top:3rem"><a class="boton" href={`https://wa.me/${web.whatsapp}?text=${waTexto}`} target="_blank" rel="noopener noreferrer">Pedir presupuesto</a></p>
+    </div>
+  </section>
+</Base>

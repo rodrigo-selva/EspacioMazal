@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import web from '../data/web.json';
+---
+<Base titulo="Nosotros" descripcion="Conoce Espacio Mazal: 17 años de experiencia en peluquería y cuidado capilar en Murcia, en espacios luminosos, elegantes y acogedores.">
+  <section class="cabecera-pagina">
+    <div class="contenedor">
+      <span class="etiqueta">Nosotros</span>
+      <h1>{web.nosotros.titulo}</h1>
+      <p>La fusión de las técnicas clásicas con las más actuales junto con el cuidado del cabello hacen a Espacio Mazal un referente de experiencia capilar en Murcia.</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor rejilla-2">
+      <Foto src={web.nosotros.imagen} etiqueta="Foto del espacio" alt="El espacio de Espacio Mazal" ratio="4 / 5" />
+      <div>
+        {web.nosotros.texto.split('\n\n').map((p) => <p>{p}</p>)}
+        <p>Un espacio preparado para evolucionar, ofreciendo servicio individualizado de alta calidad.</p>
+        <div class="botones" style="margin-top:2rem">
+          <a class="boton" href="/contacto">Contacta con nosotros</a>
+          <a class="boton boton--borde" href="/servicios">Ver servicios</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--arena">
+    <div class="contenedor texto-estrecho centrado">
+      <span class="etiqueta">Objetivo</span>
+      <h2>{web.intro.objetivo}</h2>
+    </div>
+  </section>
+</Base>

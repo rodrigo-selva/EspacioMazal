@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import web from '../data/web.json';
+---
+<Base titulo="Aviso legal" noindex>
+  <section class="cabecera-pagina"><div class="contenedor"><h1>Aviso legal</h1></div></section>
+  <section class="seccion">
+    <div class="contenedor legal">
+      <h2>Datos identificativos</h2>
+      <p>En cumplimiento de la Ley 34/2002 de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de que este sitio web pertenece a:</p>
+      <ul>
+        <li><strong>Titular:</strong> [NOMBRE Y APELLIDOS O RAZÓN SOCIAL]</li>
+        <li><strong>NIF/CIF:</strong> [NIF O CIF]</li>
+        <li><strong>Domicilio:</strong> {web.direccion}, {web.cp} {web.ciudad}</li>
+        <li><strong>Email:</strong> {web.email}</li>
+        <li><strong>Teléfono:</strong> {web.telefono}</li>
+        <li><strong>Sitio web:</strong> www.espaciomazal.es</li>
+      </ul>
+
+      <h2>Propiedad intelectual</h2>
+      <p>Los textos, imágenes, logotipos y demás contenidos de este sitio son propiedad de su titular o se usan con autorización. Queda prohibida su reproducción total o parcial sin permiso previo.</p>
+
+      <h2>Responsabilidad</h2>
+      <p>El titular se esfuerza por mantener la información actualizada, pero no garantiza que esté libre de errores. Los precios y servicios mostrados son orientativos y pueden cambiar sin previo aviso.</p>
+
+      <h2>Legislación aplicable</h2>
+      <p>Este aviso se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales que correspondan conforme a derecho.</p>
+    </div>
+  </section>
+</Base>

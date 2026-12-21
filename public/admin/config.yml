@@ -1,0 +1,172 @@
+# Panel de edición de Espacio Mazal (Decap CMS)
+# Los cambios que se guardan aquí se publican en la web automáticamente (Netlify).
+
+backend:
+  name: github
+  repo: rodrigo-selva/EspacioMazal   # usuario-github/nombre-del-repo
+  branch: main
+  base_url: https://api.netlify.com # OAuth de Netlify (ver README)
+  commit_messages:
+    create: 'Añade {{collection}} «{{slug}}»'
+    update: 'Actualiza {{collection}} «{{slug}}»'
+    delete: 'Elimina {{collection}} «{{slug}}»'
+    uploadMedia: 'Sube imagen «{{path}}»'
+    deleteMedia: 'Elimina imagen «{{path}}»'
+
+# Para probar el panel en local, descomenta y ejecuta "npx decap-server":
+# local_backend: true
+
+locale: es
+publish_mode: simple
+media_folder: public/uploads
+public_folder: /uploads
+site_url: https://www.espaciomazal.es
+display_url: https://www.espaciomazal.es
+
+collections:
+  # ─────────────── Servicios y precios ───────────────
+  - name: servicios
+    label: Servicios y precios
+    files:
+      - name: servicios
+        label: Carta de servicios
+        file: src/data/servicios.json
+        fields:
+          - label: Peluquería
+            name: peluqueria
+            widget: object
+            fields:
+              - { label: Texto introductorio, name: intro, widget: text }
+              - label: Categorías
+                name: categorias
+                widget: list
+                label_singular: categoría
+                summary: '{{fields.nombre}} — {{fields.precio_desde}}'
+                fields:
+                  - { label: Nombre de la categoría, name: nombre, widget: string }
+                  - { label: 'Subtítulo (la frase en cursiva)', name: subtitulo, widget: string, required: false }
+                  - { label: 'Precio "desde" de la categoría (ej: Desde 27,90 €)', name: precio_desde, widget: string, required: false }
+                  - label: Servicios
+                    name: servicios
+                    widget: list
+                    label_singular: servicio
+                    summary: '{{fields.nombre}}'
+                    fields:
+                      - { label: Nombre, name: nombre, widget: string }
+                      - { label: Descripción (opcional), name: descripcion, widget: text, required: false }
+                      - { label: 'Precio propio (opcional, solo si este servicio tiene uno distinto)', name: precio, widget: string, required: false }
+          - label: Hair Spa (rituales capilares)
+            name: hairspa
+            widget: object
+            hint: 'Los rituales concretos se editan en "Rituales Hair Spa".'
+            fields:
+              - { label: Texto introductorio, name: intro, widget: text }
+              - { label: Nombre de la sección, name: nombre, widget: string }
+              - { label: Subtítulo (cursiva), name: subtitulo, widget: string }
+              - { label: 'Precio "desde" (ej: Desde 40 €)', name: precio_desde, widget: string }
+
+  # ─────────────── Tratamientos Hair Spa ───────────────
+  - name: tratamientos
+    label: Rituales Hair Spa
+    label_singular: ritual
+    folder: src/content/tratamientos
+    extension: md
+    create: true
+    slug: '{{slug}}'
+    summary: '{{titulo}}'
+    sortable_fields: [orden, titulo]
+    fields:
+      - { label: Nombre del tratamiento, name: titulo, widget: string }
+      - { label: Resumen (una frase), name: resumen, widget: string }
+      - { label: Foto, name: imagen, widget: image, required: false }
+      - { label: Duración (ej. 60 min), name: duracion, widget: string, required: false }
+      - { label: Precio (ej. desde 45 €), name: precio, widget: string, required: false }
+      - { label: Mostrar en la página de inicio, name: destacado, widget: boolean, default: false, hint: 'Se muestran los 3 primeros destacados, por orden.' }
+      - { label: Orden (1 aparece primero), name: orden, widget: number, value_type: int, default: 100, min: 1 }
+      - { label: Descripción completa (opcional), name: body, widget: markdown, required: false }
+
+  # ─────────────── Galería y opiniones ───────────────
+  - name: contenido
+    label: Galería y opiniones
+    files:
+      - name: galeria
+        label: Galería de fotos
+        file: src/data/galeria.json
+        fields:
+          - label: Fotos
+            name: imagenes
+            widget: list
+            label_singular: foto
+            summary: '{{fields.alt}}'
+            fields:
+              - { label: Foto, name: imagen, widget: image }
+              - { label: 'Descripción corta (para accesibilidad)', name: alt, widget: string, required: false }
+      - name: opiniones
+        label: Opiniones de clientes
+        file: src/data/opiniones.json
+        fields:
+          - label: Opiniones
+            name: opiniones
+            widget: list
+            label_singular: opinión
+            summary: '{{fields.nombre}}'
+            hint: 'Usa solo opiniones reales y con permiso de quien las escribió.'
+            fields:
+              - { label: Nombre (ej. María G.), name: nombre, widget: string }
+              - { label: Opinión, name: texto, widget: text }
+
+  # ─────────────── Datos y textos de la web ───────────────
+  - name: ajustes
+    label: Datos y textos de la web
+    files:
+      - name: web
+        label: Datos del negocio y textos
+        file: src/data/web.json
+        fields:
+          - { label: Nombre del negocio, name: nombre, widget: string }
+          - { label: Lema (el texto en cursiva del logo), name: lema, widget: string }
+          - { label: Teléfono (para mostrar), name: telefono, widget: string }
+          - { label: 'WhatsApp (con prefijo, sin + ni espacios. Ej: 34691298651)', name: whatsapp, widget: string }
+          - { label: Email, name: email, widget: string }
+          - { label: Dirección, name: direccion, widget: string }
+          - { label: Código postal, name: cp, widget: string }
+          - { label: Ciudad, name: ciudad, widget: string }
+          - { label: Horario (una línea por día), name: horario, widget: text, required: false }
+          - { label: 'Enlace a Instagram (opcional)', name: instagram, widget: string, required: false }
+          - { label: Enlace de Google Maps, name: mapa, widget: string }
+          - label: Portada (inicio)
+            name: hero
+            widget: object
+            fields:
+              - { label: Foto de portada (mejor vertical u horizontal oscura), name: imagen, widget: image, required: false }
+              - { label: Título, name: titulo, widget: string }
+              - { label: Texto, name: texto, widget: text }
+          - label: Introducción
+            name: intro
+            widget: object
+            fields:
+              - { label: Frase principal, name: titulo, widget: text }
+              - { label: Objetivo, name: objetivo, widget: text }
+          - label: Los dos espacios
+            name: espacios
+            widget: object
+            fields:
+              - label: Peluquería
+                name: peluqueria
+                widget: object
+                fields:
+                  - { label: Foto, name: imagen, widget: image, required: false }
+                  - { label: Texto, name: texto, widget: text }
+              - label: Hair Spa
+                name: hairspa
+                widget: object
+                fields:
+                  - { label: Foto, name: imagen, widget: image, required: false }
+                  - { label: Texto, name: texto, widget: text }
+          - label: Nosotros
+            name: nosotros
+            widget: object
+            fields:
+              - { label: Foto, name: imagen, widget: image, required: false }
+              - { label: Título, name: titulo, widget: string }
+              - { label: 'Texto (deja una línea en blanco entre párrafos)', name: texto, widget: text }

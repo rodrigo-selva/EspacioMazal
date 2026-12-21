@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import web from '../data/web.json';
+import servicios from '../data/servicios.json';
+
+const entradas = (await getCollection('tratamientos')).sort((a, b) => a.data.orden - b.data.orden);
+const tratamientos = await Promise.all(
+  entradas.map(async (e) => ({ ...e, Contenido: (await render(e)).Content, tieneTexto: Boolean(e.body?.trim()) })),
+);
+const waTexto = encodeURIComponent('Hola, me gustaría reservar un ritual capilar en Espacio Mazal.');
+---
+<Base titulo="Hair Spa y rituales capilares en Murcia" descripcion="Hair Spa en Murcia: rituales capilares con hidratación, nutrición, detox y reconstrucción desde 40 €. Espacio Mazal, tratamientos capilares y sensoriales.">
+  <section class="cabecera-pagina">
+    <div class="contenedor">
+      <span class="etiqueta">Espacio 02</span>
+      <h1>{servicios.hairspa.nombre}</h1>
+      <p class="script sub">{servicios.hairspa.subtitulo}</p>
+      <p>{servicios.hairspa.intro}</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <ul class="trat">
+        {tratamientos.map((t) => (
+          <li>
+            <Foto src={t.data.imagen} etiqueta="Foto del ritual" alt={t.data.titulo} ratio="4 / 3" />
+            <h2>{t.data.titulo}</h2>
+            <p class="trat__resumen">{t.data.resumen}</p>
+            {t.tieneTexto && <div class="trat__texto"><t.Contenido /></div>}
+            {(t.data.duracion || t.data.precio) && (
+              <p class="trat__datos">
+                {t.data.duracion && <span>Duración: {t.data.duracion}</span>}
+                {t.data.precio && <span>{t.data.precio}</span>}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion seccion--arena">
+    <div class="contenedor texto-estrecho centrado">
+      <span class="etiqueta">Precio</span>
+      <h2>{servicios.hairspa.nombre} · {servicios.hairspa.precio_desde}</h2>
+      <p>Te recomendamos el ritual que mejor encaja con tu cabello. Pide tu presupuesto personalizado online.</p>
+      <p><a class="boton" href={`https://wa.me/${web.whatsapp}?text=${waTexto}`} target="_blank" rel="noopener noreferrer">Reservar ritual</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sub { font-size: 2rem; color: var(--tostado); margin: -0.2rem auto 0.8rem; }
+  .trat { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2.5rem, 5vw, 4rem) 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .trat { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .trat { grid-template-columns: repeat(3, 1fr); } }
+  .trat h2 { font-size: 1.4rem; margin: 1.2rem 0 0.3em; }
+  .trat__resumen { color: var(--tinta-suave); margin-bottom: 0.6rem; }
+  .trat__texto { font-size: 0.97rem; }
+  .trat__datos { display: flex; gap: 1.5rem; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; }
+</style>

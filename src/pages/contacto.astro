@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import web from '../data/web.json';
+const tel = web.telefono.replace(/\s/g, '');
+const waTexto = encodeURIComponent('Hola, me gustaría reservar una cita en Espacio Mazal.');
+---
+<Base titulo="Contacto y reservas" descripcion="Reserva tu cita en Espacio Mazal, peluquería y Hair Spa en C/ Puerta Nueva 22, Murcia. Llámanos, escríbenos por WhatsApp o envíanos un mensaje.">
+  <section class="cabecera-pagina">
+    <div class="contenedor">
+      <span class="etiqueta">Contacto</span>
+      <h1>Reserva tu cita</h1>
+      <p>Llámanos, escríbenos por WhatsApp o déjanos un mensaje y te respondemos lo antes posible.</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor rejilla-2 rejilla-2--arriba">
+      <div>
+        <h2>Hair Experience</h2>
+        <address>
+          <p>
+            <strong>{web.nombre}</strong><br />
+            {web.direccion}<br />
+            {web.cp} {web.ciudad}
+          </p>
+          <p>
+            <a href={`tel:+34${tel}`}>{web.telefono}</a><br />
+            <a href={`mailto:${web.email}`}>{web.email}</a>
+          </p>
+        </address>
+        {web.horario && (<><h3>Horario</h3><p style="white-space:pre-line">{web.horario}</p></>)}
+        <div class="botones" style="margin-top:2rem">
+          <a class="boton" href={`https://wa.me/${web.whatsapp}?text=${waTexto}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="boton boton--borde" href={web.mapa} target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+        </div>
+      </div>
+
+      <form name="contacto" method="POST" action="/gracias" data-netlify="true" netlify-honeypot="bot-field" class="form">
+        <input type="hidden" name="form-name" value="contacto" />
+        <p class="form__trampa" aria-hidden="true"><label>No rellenar: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+        <label>Nombre
+          <input type="text" name="nombre" required autocomplete="name" />
+        </label>
+        <label>Teléfono
+          <input type="tel" name="telefono" required autocomplete="tel" />
+        </label>
+        <label>Email <span class="op">(opcional)</span>
+          <input type="email" name="email" autocomplete="email" />
+        </label>
+        <label>¿Qué te interesa?
+          <select name="interes">
+            <option>Peluquería</option>
+            <option>Hair Spa / tratamiento capilar</option>
+            <option>No lo tengo claro, necesito asesoramiento</option>
+          </select>
+        </label>
+        <label>Mensaje
+          <textarea name="mensaje" rows="5" placeholder="Cuéntanos qué necesitas y cuándo te vendría bien."></textarea>
+        </label>
+
+        <label class="form__check">
+          <input type="checkbox" name="privacidad" required />
+          <span>He leído y acepto la <a href="/privacidad" target="_blank">política de privacidad</a>.</span>
+        </label>
+
+        <button class="boton" type="submit">Enviar mensaje</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rejilla-2--arriba { align-items: start; }
+  address { font-style: normal; }
+  address a { text-decoration: none; border-bottom: 1px solid var(--arena-osc); }
+  .form { display: grid; gap: 1.2rem; }
+  .form label { display: grid; gap: 0.4rem; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; }
+  .op { text-transform: none; letter-spacing: 0.02em; font-weight: 300; color: var(--tinta-suave); }
+  .form input:not([type='checkbox']), .form select, .form textarea {
+    font: inherit; font-size: 1rem; letter-spacing: 0.02em; text-transform: none; font-weight: 300;
+    padding: 0.85rem 1rem; background: var(--blanco); color: var(--tinta);
+    border: 1px solid var(--arena-osc); border-radius: var(--radio);
+  }
+  .form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--tostado); outline-offset: 1px; border-color: var(--tostado); }
+  .form__check { display: flex !important; align-items: flex-start; gap: 0.7rem; text-transform: none !important; letter-spacing: 0.02em !important; font-weight: 300 !important; font-size: 0.9rem !important; }
+  .form__check input { margin-top: 0.35rem; accent-color: var(--tinta); }
+  .form__check a { border-bottom: 1px solid currentColor; text-decoration: none; }
+  .form__trampa { position: absolute; left: -9999px; }
+  .form .boton { justify-self: start; }
+</style>

@@ -1,0 +1,40 @@
+---
+// Muestra una foto o, si todavía no hay, un marcador elegante.
+interface Props {
+  src?: string;
+  alt?: string;
+  etiqueta?: string;
+  ratio?: string; // p.ej. "4 / 5"
+  prioridad?: boolean;
+}
+const { src, alt = '', etiqueta = 'Foto', ratio = '4 / 5', prioridad = false } = Astro.props;
+---
+{src ? (
+  <img
+    class="foto"
+    src={src}
+    alt={alt}
+    style={`aspect-ratio:${ratio}`}
+    loading={prioridad ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+) : (
+  <div class="foto foto--vacia" style={`aspect-ratio:${ratio}`} role="img" aria-label={alt || etiqueta}>
+    <span>{etiqueta}</span>
+  </div>
+)}
+
+<style>
+  .foto { width: 100%; object-fit: cover; border-radius: var(--radio); }
+  .foto--vacia {
+    display: grid; place-items: center;
+    background:
+      radial-gradient(120% 90% at 30% 10%, rgba(255,255,255,0.55), transparent 60%),
+      linear-gradient(160deg, var(--arena) 0%, var(--arena-osc) 100%);
+    color: var(--tostado);
+  }
+  .foto--vacia span {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 500;
+    padding: 0.5rem 1rem; border: 1px solid currentColor; opacity: 0.75;
+  }
+</style>

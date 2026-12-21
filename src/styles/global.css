@@ -1,0 +1,142 @@
+/* ───────── Tipografías ─────────
+   Brown Sugar y Moontime son las de la web actual. Sus archivos van en
+   /public/fonts/ (ver README). Mientras no estén, se usa Cormorant Garamond. */
+@font-face {
+  font-family: 'Brown Sugar';
+  src: url('/fonts/brown_sugar_-webfont.woff2') format('woff2'),
+       url('/fonts/brown_sugar_-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Moontime';
+  src: url('/fonts/fontsfree-net-moontime-regular-1-webfont.woff2') format('woff2'),
+       url('/fonts/fontsfree-net-moontime-regular-1-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --tinta: #1b1917;
+  --tinta-suave: #4d4741;
+  --crema: #faf6f1;
+  --arena: #eadccd;
+  --arena-osc: #d8c3ac;
+  --tostado: #8a6b4f;
+  --blanco: #ffffff;
+
+  --f-titulo: 'Brown Sugar', 'Cormorant Garamond', Georgia, serif;
+  --f-script: 'Moontime', 'Cormorant Garamond', Georgia, serif;
+  --f-texto: 'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ancho: 1180px;
+  --ancho-texto: 640px;
+  --cabecera: 84px;
+  --radio: 2px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+
+body {
+  margin: 0;
+  font-family: var(--f-texto);
+  font-weight: 300;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  color: var(--tinta);
+  background: var(--crema);
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+p { margin: 0 0 1.1em; }
+
+h1, h2, h3, h4 {
+  font-family: var(--f-titulo);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  margin: 0 0 0.6em;
+}
+h1 { font-size: clamp(2rem, 5vw, 3.6rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+h3 { font-size: 1.3rem; }
+
+:focus-visible { outline: 2px solid var(--tostado); outline-offset: 3px; }
+
+.saltar {
+  position: absolute; left: -999px; top: 0; z-index: 100;
+  background: var(--tinta); color: var(--crema); padding: 0.75rem 1rem;
+}
+.saltar:focus { left: 0; }
+
+.contenedor { width: min(100% - 3rem, var(--ancho)); margin-inline: auto; }
+.texto-estrecho { max-width: var(--ancho-texto); }
+.centrado { text-align: center; margin-inline: auto; }
+.seccion { padding-block: clamp(4rem, 9vw, 8rem); }
+.seccion--arena { background: var(--arena); }
+.seccion--oscura { background: var(--tinta); color: var(--crema); }
+
+.etiqueta {
+  display: inline-block;
+  font-family: var(--f-texto);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--tostado);
+  margin-bottom: 1.2rem;
+}
+.seccion--oscura .etiqueta { color: var(--arena-osc); }
+
+.script { font-family: var(--f-script); letter-spacing: 0; }
+
+/* ───────── Botones ───────── */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  padding: 0.95rem 2rem;
+  font-family: var(--f-texto);
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--crema);
+  background: var(--tinta);
+  border: 1px solid var(--tinta);
+  border-radius: var(--radio);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.boton:hover { background: var(--tostado); border-color: var(--tostado); }
+.boton--claro { background: var(--crema); color: var(--tinta); border-color: var(--crema); }
+.boton--claro:hover { background: var(--arena); border-color: var(--arena); color: var(--tinta); }
+.boton--borde { background: transparent; color: inherit; border-color: currentColor; }
+.boton--borde:hover { background: var(--tinta); color: var(--crema); border-color: var(--tinta); }
+.seccion--oscura .boton--borde:hover, .hero .boton--borde:hover { background: var(--crema); color: var(--tinta); border-color: var(--crema); }
+.botones { display: flex; flex-wrap: wrap; gap: 1rem; }
+@media (max-width: 420px) { .boton { padding-inline: 1.3rem; } }
+
+/* ───────── Rejillas ───────── */
+.rejilla-2 > * { min-width: 0; }
+.rejilla-2 { display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 820px) { .rejilla-2 { grid-template-columns: 1fr 1fr; } .rejilla-2--inv > :first-child { order: 2; } }
+
+/* ───────── Cabecera de página interior ───────── */
+.cabecera-pagina {
+  background: var(--arena);
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  text-align: center;
+}
+.cabecera-pagina p { max-width: var(--ancho-texto); margin-inline: auto; color: var(--tinta-suave); }
+.cabecera-pagina h1 { margin-bottom: 0.4em; }
+
+/* Texto legal */
+.legal { max-width: 760px; }
+.legal h2 { font-size: 1.4rem; margin-top: 2.2em; }
+.legal li { margin-bottom: 0.4em; }

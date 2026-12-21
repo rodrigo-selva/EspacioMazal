@@ -1,0 +1,37 @@
+{
+  "nombre": "Espacio Mazal",
+  "lema": "Hair Experience",
+  "telefono": "691 298 651",
+  "whatsapp": "34691298651",
+  "email": "maria@espaciomazal.es",
+  "direccion": "C/ Puerta Nueva, 22, Entlo. 4",
+  "cp": "30008",
+  "ciudad": "Murcia",
+  "horario": "",
+  "instagram": "",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Espacio+Mazal+Calle+Puerta+Nueva+22+Murcia",
+  "hero": {
+    "imagen": "",
+    "titulo": "El lugar perfecto para tu cabello",
+    "texto": "Peluquería y Hair Spa en Murcia. La fusión de las técnicas clásicas con las más actuales, en un espacio pensado para tu bienestar."
+  },
+  "intro": {
+    "titulo": "La sensibilidad por el mundo de la belleza en dos espacios, dos conceptos con un mismo fin.",
+    "objetivo": "Que tu buena apariencia sea el resultado del bienestar, la relajación, el diseño y la salud de tu cabello."
+  },
+  "espacios": {
+    "peluqueria": {
+      "imagen": "/uploads/cabello-largo-lavacabezas.jpg",
+      "texto": "Corte, color y peinado con técnicas clásicas y actuales, y un servicio individualizado."
+    },
+    "hairspa": {
+      "imagen": "/uploads/hair-spa-luz-roja.jpg",
+      "texto": "Rituales de cuidado profundo para devolver salud, brillo y vitalidad a tu cabello."
+    }
+  },
+  "nosotros": {
+    "imagen": "/uploads/espacio-lavacabezas.jpg",
+    "titulo": "Más que un salón, un estilo de vida",
+    "texto": "Atendemos desde las necesidades más básicas hasta los cuidados más minuciosos y profundos gracias a 17 años de bagaje, en continua formación y a productos de la más alta calidad con los que trabajamos.\n\nEspacios luminosos, elegantes y acogedores, donde vivir experiencias únicas. Un lugar donde apreciar lo que es único para ti."
+  }
+}

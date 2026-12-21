@@ -1,0 +1,61 @@
+{
+  "peluqueria": {
+    "intro": "Atención exclusiva y presupuesto personalizado online. Los precios son «desde»: el precio final depende de tu cabello y de lo que necesites.",
+    "categorias": [
+      {
+        "nombre": "Estudio de peluquería",
+        "subtitulo": "Atención exclusiva",
+        "precio_desde": "Desde 17,90 €",
+        "servicios": [
+          { "nombre": "Cortes de precisión y styling", "descripcion": "", "precio": "" }
+        ]
+      },
+      {
+        "nombre": "Pinceladas de color",
+        "subtitulo": "Tratamientos de color Davines",
+        "precio_desde": "Desde 27,90 €",
+        "servicios": [
+          { "nombre": "Raíces", "descripcion": "", "precio": "" },
+          { "nombre": "Matices", "descripcion": "", "precio": "" },
+          { "nombre": "Difuminados", "descripcion": "", "precio": "" },
+          { "nombre": "Sombreados", "descripcion": "", "precio": "" }
+        ]
+      },
+      {
+        "nombre": "Técnicas de aclarado",
+        "subtitulo": "The century of Lights Davines",
+        "precio_desde": "Desde 24,90 €",
+        "servicios": [
+          { "nombre": "Puntos de luz - Reflejos", "descripcion": "", "precio": "" },
+          { "nombre": "Mano alzada", "descripcion": "", "precio": "" },
+          { "nombre": "Mechas babylight - Highlights", "descripcion": "", "precio": "" },
+          { "nombre": "Morenas iluminadas", "descripcion": "", "precio": "" },
+          { "nombre": "Full Blondie", "descripcion": "", "precio": "" },
+          { "nombre": "Summer Shine - Rubios surferos", "descripcion": "", "precio": "" }
+        ]
+      },
+      {
+        "nombre": "Eventos",
+        "subtitulo": "Recoge tus momentos",
+        "precio_desde": "Desde 45 €",
+        "servicios": [
+          { "nombre": "Novias e invitadas", "descripcion": "", "precio": "" }
+        ]
+      },
+      {
+        "nombre": "Make up",
+        "subtitulo": "1944 París",
+        "precio_desde": "Desde 50 €",
+        "servicios": [
+          { "nombre": "Maquillaje social", "descripcion": "", "precio": "" }
+        ]
+      }
+    ]
+  },
+  "hairspa": {
+    "intro": "Elegimos el ritual que mejor encaja con tu cabello y te preparamos un presupuesto personalizado online.",
+    "nombre": "Rituales capilares",
+    "subtitulo": "Tratamientos capilares y sensoriales",
+    "precio_desde": "Desde 40 €"
+  }
+}
